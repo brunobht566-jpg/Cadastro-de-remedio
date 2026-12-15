@@ -14,11 +14,11 @@
   <header>
     <div class="topo">
       <h1>💊 Cadastro de Remédios</h1>
-      <p>Cadastre medicamentos e acompanhe os horários das doses.</p>
+      <p>Cadastre um medicamento e acompanhe seus horários.</p>
       <nav class="menu" aria-label="Menu principal">
-        <a href="#cadastro">Cadastrar</a>
-        <a href="#medicamentos">Meus medicamentos</a>
-        <a href="#backup">Cópia de segurança</a>
+        <a href="./index.html" aria-current="page">Cadastrar</a>
+        <a href="./medicamentos.html">Meus medicamentos</a>
+        <a href="./backup.html">Importar / Exportar</a>
       </nav>
     </div>
   </header>
@@ -62,21 +62,6 @@
         <button class="primario" id="btnSalvar" type="submit">＋ Salvar medicamento</button>
         <button class="secundario cancelar" id="btnCancelar" type="button" hidden>Cancelar edição</button>
       </form>
-    </section>
-
-    <section class="painel" id="medicamentos">
-      <h2>Meus medicamentos</h2>
-      <div id="lista"></div>
-    </section>
-
-    <section class="painel" id="backup">
-      <h2>Cópia de segurança</h2>
-      <p class="ajuda">Baixe um arquivo com todos os cadastros para guardar ou levar a outro aparelho.</p>
-      <div class="backup">
-        <button class="secundario" id="btnExportar" type="button">⬇ Exportar</button>
-        <button class="secundario" id="btnImportar" type="button">⬆ Importar</button>
-      </div>
-      <input id="arquivoImportar" type="file" accept="application/json,.json" hidden>
     </section>
 
     <div class="aviso">

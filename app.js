@@ -26,6 +26,7 @@ function carregar() {
 let remedios = carregar();
 
 function aviso(mensagem) {
+  if (!toastEl) return;
   toastEl.textContent = mensagem;
   toastEl.classList.add("visivel");
   clearTimeout(toastTimer);
@@ -82,8 +83,9 @@ function esc(texto) {
 }
 
 function renderizar() {
+  if (!lista) return;
   if (!remedios.length) {
-    lista.innerHTML = '<div class="lista-vazia">Nenhum medicamento cadastrado ainda. Preencha o formulário acima para começar.</div>';
+    lista.innerHTML = '<div class="lista-vazia">Nenhum medicamento cadastrado ainda. <a href="./index.html">Cadastre o primeiro medicamento</a>.</div>';
     return;
   }
 
@@ -142,15 +144,32 @@ function dataAgoraInput() {
 }
 
 function limparForm() {
+  if (!form) return;
   form.reset();
   editId = null;
   $("inicio").value = dataAgoraInput();
   $("tituloForm").textContent = "Novo medicamento";
   $("btnSalvar").textContent = "＋ Salvar medicamento";
   $("btnCancelar").hidden = true;
+  history.replaceState(null, "", location.pathname);
 }
 
-form.addEventListener("submit", evento => {
+function editarMedicamento(registro) {
+  editId = registro.id;
+  $("nome").value = registro.nome;
+  $("paciente").value = registro.paciente || "";
+  $("dose").value = registro.dose;
+  $("intervalo").value = registro.intervalo;
+  $("inicio").value = registro.inicio;
+  $("duracao").value = registro.duracao || "";
+  $("observacoes").value = registro.observacoes || "";
+  $("tituloForm").textContent = "Editar medicamento";
+  $("btnSalvar").textContent = "Salvar alterações";
+  $("btnCancelar").hidden = false;
+  $("nome").focus();
+}
+
+if (form) form.addEventListener("submit", evento => {
   evento.preventDefault();
   const dados = {
     nome: $("nome").value.trim(),
@@ -183,9 +202,9 @@ form.addEventListener("submit", evento => {
   limparForm();
 });
 
-$("btnCancelar").addEventListener("click", limparForm);
+if ($("btnCancelar")) $("btnCancelar").addEventListener("click", limparForm);
 
-lista.addEventListener("click", evento => {
+if (lista) lista.addEventListener("click", evento => {
   const botao = evento.target.closest("button[data-a]");
   if (!botao) return;
   const registro = remedios.find(item => item.id === botao.dataset.id);
@@ -205,23 +224,11 @@ lista.addEventListener("click", evento => {
     remedios = remedios.filter(item => item.id !== registro.id);
     salvar();
   } else if (acao === "editar") {
-    editId = registro.id;
-    $("nome").value = registro.nome;
-    $("paciente").value = registro.paciente || "";
-    $("dose").value = registro.dose;
-    $("intervalo").value = registro.intervalo;
-    $("inicio").value = registro.inicio;
-    $("duracao").value = registro.duracao || "";
-    $("observacoes").value = registro.observacoes || "";
-    $("tituloForm").textContent = "Editar medicamento";
-    $("btnSalvar").textContent = "Salvar alterações";
-    $("btnCancelar").hidden = false;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    $("nome").focus();
+    window.location.href = `./index.html?editar=${encodeURIComponent(registro.id)}`;
   }
 });
 
-$("btnExportar").addEventListener("click", () => {
+if ($("btnExportar")) $("btnExportar").addEventListener("click", () => {
   if (!remedios.length) {
     aviso("Não há cadastros para exportar.");
     return;
@@ -234,9 +241,9 @@ $("btnExportar").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
 
-$("btnImportar").addEventListener("click", () => $("arquivoImportar").click());
+if ($("btnImportar")) $("btnImportar").addEventListener("click", () => $("arquivoImportar").click());
 
-$("arquivoImportar").addEventListener("change", async evento => {
+if ($("arquivoImportar")) $("arquivoImportar").addEventListener("change", async evento => {
   const arquivo = evento.target.files[0];
   evento.target.value = "";
   if (!arquivo) return;
@@ -268,9 +275,14 @@ $("arquivoImportar").addEventListener("change", async evento => {
   }
 });
 
-limparForm();
+if (form) {
+  const idEdicao = new URLSearchParams(location.search).get("editar");
+  const remedioEdicao = remedios.find(item => item.id === idEdicao);
+  if (remedioEdicao) editarMedicamento(remedioEdicao);
+  else limparForm();
+}
 renderizar();
-setInterval(renderizar, 60000);
+if (lista) setInterval(renderizar, 60000);
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {

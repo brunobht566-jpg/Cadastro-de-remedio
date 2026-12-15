@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1769aa">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>Meus medicamentos</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <div class="topo">
+      <h1>💊 Cadastro de Remédios</h1>
+      <p>Consulte os medicamentos cadastrados e acompanhe as doses.</p>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="./index.html">Cadastrar</a>
+        <a href="./medicamentos.html" aria-current="page">Meus medicamentos</a>
+        <a href="./backup.html">Importar / Exportar</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="painel">
+      <h2>Meus medicamentos</h2>
+      <div id="lista"></div>
+    </section>
+    <div class="aviso">
+      <strong>Importante:</strong> este app é apenas uma agenda de organização. Ele não prescreve medicamentos, não confirma se uma dose é segura e não emite alarmes. Siga a receita do profissional de saúde/veterinário.
+    </div>
+  </main>
+  <div class="rodape">Cadastro de Remédios • seus registros ficam neste dispositivo</div>
+  <div id="aviso-toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
