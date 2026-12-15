@@ -7,13 +7,13 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <title>Minha Farmacinha</title>
+  <title>Cadastros de Remédio</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header>
     <div class="topo">
-      <h1>💊 Minha Farmacinha</h1>
+      <h1>💊 Cadastros de Remédio</h1>
       <p>Cadastre medicamentos e acompanhe os horários das doses.</p>
     </div>
   </header>
@@ -25,27 +25,28 @@
         <div class="grade">
           <div class="campo">
             <label for="nome">Nome do medicamento *</label>
-            <input id="nome" required maxlength="80" placeholder="Ex.: Vitamina A">
+            <input id="nome" required maxlength="80" placeholder="Ex.: Dipirona">
           </div>
           <div class="campo">
             <label for="paciente">Pessoa ou animal</label>
-            <input id="paciente" maxlength="60" placeholder="Ex.: Spike">
+            <input id="paciente" maxlength="60" placeholder="Ex.: Maria ou Spike">
           </div>
           <div class="campo">
             <label for="dose">Dose / quantidade *</label>
             <input id="dose" required maxlength="60" placeholder="Ex.: 1 cápsula">
           </div>
           <div class="campo">
-            <label for="intervalo">Intervalo entre doses (horas) *</label>
-            <input id="intervalo" type="number" required min="1" max="720" step="1" placeholder="Ex.: 24">
+            <label for="intervalo">Intervalo entre doses (hrs) *</label>
+            <input id="intervalo" type="number" required min="1" max="720" step="1" placeholder="Ex.: 8 hrs">
           </div>
           <div class="campo">
             <label for="inicio">Data e horário da primeira dose *</label>
             <input id="inicio" type="datetime-local" required>
+            <small class="ajuda">A previsão é calculada com base nesta data, neste horário e no intervalo informado.</small>
           </div>
           <div class="campo">
             <label for="duracao">Duração (dias)</label>
-            <input id="duracao" type="number" min="1" max="3650" placeholder="Ex.: 10">
+            <input id="duracao" type="number" min="1" max="3650" placeholder="Ex.: 10 dias">
           </div>
           <div class="campo largo">
             <label for="observacoes">Observações</label>
@@ -77,7 +78,7 @@
       <strong>Importante:</strong> este app é apenas uma agenda de organização. Ele não prescreve medicamentos, não confirma se uma dose é segura e não emite alarmes. Siga a receita do profissional de saúde/veterinário. Os dados ficam salvos somente neste navegador/aparelho; exporte uma cópia se não puder perdê-los.
     </div>
   </main>
-  <div class="rodape">Minha Farmacinha • seus registros ficam neste dispositivo</div>
+  <div class="rodape">Cadastros de Remédio • seus registros ficam neste dispositivo</div>
   <div id="aviso-toast" role="status" aria-live="polite"></div>
 
   <script src="./app.js"></script>

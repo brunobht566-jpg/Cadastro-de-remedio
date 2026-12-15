@@ -1,1 +1,1 @@
-# Cadastro-de-remedio
+# Cadastros de Remédio

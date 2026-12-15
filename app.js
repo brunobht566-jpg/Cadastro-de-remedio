@@ -113,7 +113,7 @@ function renderizar() {
         </div>
         <div class="detalhes">
           <div class="detalhe"><small>Dose cadastrada</small><strong>${esc(remedio.dose)}</strong></div>
-          <div class="detalhe"><small>Intervalo</small><strong>A cada ${esc(remedio.intervalo)} hora(s)</strong></div>
+          <div class="detalhe"><small>Intervalo</small><strong>A cada ${esc(remedio.intervalo)} hrs</strong></div>
           <div class="detalhe"><small>${remedio.doses.length ? "Próxima dose prevista" : "Primeira dose"}</small><strong>${encerrado ? "—" : dataLocal(proxima)}</strong></div>
           <div class="detalhe"><small>Última dose registrada</small><strong>${remedio.doses.length ? dataLocal(ultimaDose(remedio)) : "Ainda não registrada"}</strong></div>
           ${fim ? `<div class="detalhe"><small>Tratamento até</small><strong>${dataLocal(fim)}</strong></div>` : ""}

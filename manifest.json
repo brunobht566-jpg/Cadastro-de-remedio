@@ -1,7 +1,7 @@
 {
-  "name": "Minha Farmacinha",
-  "short_name": "Farmacinha",
-  "description": "Agenda de medicamentos e horários das doses.",
+  "name": "Cadastros de Remédio",
+  "short_name": "Cadastros",
+  "description": "Cadastros de remédios e horários das doses.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
