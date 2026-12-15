@@ -15,11 +15,16 @@
     <div class="topo">
       <h1>💊 Cadastro de Remédios</h1>
       <p>Cadastre medicamentos e acompanhe os horários das doses.</p>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="#cadastro">Cadastrar</a>
+        <a href="#medicamentos">Meus medicamentos</a>
+        <a href="#backup">Cópia de segurança</a>
+      </nav>
     </div>
   </header>
 
   <main>
-    <section class="painel">
+    <section class="painel" id="cadastro">
       <h2 id="tituloForm">Novo medicamento</h2>
       <form id="formRemedio">
         <div class="grade">
@@ -59,12 +64,12 @@
       </form>
     </section>
 
-    <section class="painel">
+    <section class="painel" id="medicamentos">
       <h2>Meus medicamentos</h2>
       <div id="lista"></div>
     </section>
 
-    <section class="painel">
+    <section class="painel" id="backup">
       <h2>Cópia de segurança</h2>
       <p class="ajuda">Baixe um arquivo com todos os cadastros para guardar ou levar a outro aparelho.</p>
       <div class="backup">
