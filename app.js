@@ -107,17 +107,21 @@ function renderizar() {
         <div class="remedio-topo">
           <div>
             <h3>${esc(remedio.nome)}</h3>
-            <div class="sub">${remedio.paciente ? "Para: " + esc(remedio.paciente) : "Paciente não informado"}</div>
           </div>
           <span class="tag ${tag[0]}">${tag[1]}</span>
         </div>
+        <h4 class="titulo-grupo">Informações do medicamento</h4>
         <div class="detalhes">
+          <div class="detalhe"><small>Pessoa ou animal</small><strong>${remedio.paciente ? esc(remedio.paciente) : "Não informado"}</strong></div>
           <div class="detalhe"><small>Dose cadastrada</small><strong>${esc(remedio.dose)}</strong></div>
           <div class="detalhe"><small>Intervalo</small><strong>A cada ${esc(remedio.intervalo)} hrs</strong></div>
-          <div class="detalhe"><small>${remedio.doses.length ? "Próxima dose prevista" : "Primeira dose"}</small><strong>${encerrado ? "—" : dataLocal(proxima)}</strong></div>
-          <div class="detalhe"><small>Última dose registrada</small><strong>${remedio.doses.length ? dataLocal(ultimaDose(remedio)) : "Ainda não registrada"}</strong></div>
           ${fim ? `<div class="detalhe"><small>Tratamento até</small><strong>${dataLocal(fim)}</strong></div>` : ""}
           ${remedio.observacoes ? `<div class="detalhe"><small>Observações</small><strong>${esc(remedio.observacoes)}</strong></div>` : ""}
+        </div>
+        <h4 class="titulo-grupo">Acompanhamento de doses</h4>
+        <div class="detalhes">
+          <div class="detalhe"><small>${remedio.doses.length ? "Próxima dose prevista" : "Primeira dose"}</small><strong>${encerrado ? "—" : dataLocal(proxima)}</strong></div>
+          <div class="detalhe"><small>Última dose registrada</small><strong>${remedio.doses.length ? dataLocal(ultimaDose(remedio)) : "Ainda não registrada"}</strong></div>
         </div>
         ${historico ? `<details><summary>Histórico de doses (${remedio.doses.length})</summary><ul>${historico}</ul></details>` : ""}
         <div class="acoes">
