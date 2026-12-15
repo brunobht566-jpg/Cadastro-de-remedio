@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1769aa">
+  <title>Minha Farmacinha</title>
+  <style>
+    :root {
+      --azul: #1769aa; --azul-escuro: #104b7a; --fundo: #f2f7fc;
+      --texto: #183247; --muted: #63798a; --borda: #dce7f0;
+      --branco: #fff; --verde: #16845b; --vermelho: #c0392b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--fundo); color: var(--texto);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    header {
+      background: linear-gradient(135deg, var(--azul), var(--azul-escuro));
+      color: white; padding: 25px 18px 30px;
+      border-radius: 0 0 24px 24px;
+    }
+    .topo { max-width: 760px; margin: auto; }
+    h1 { margin: 0 0 6px; font-size: 27px; }
+    header p { margin: 0; opacity: .92; font-size: 14px; }
+    main { max-width: 760px; margin: -12px auto 35px; padding: 0 14px; }
+    .painel {
+      background: var(--branco); border: 1px solid var(--borda);
+      border-radius: 18px; padding: 18px; margin-bottom: 16px;
+      box-shadow: 0 5px 18px rgba(25, 70, 105, .06);
+    }
+    h2 { margin: 0 0 15px; font-size: 19px; }
+    .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .campo.largo { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 650; color: #365267; }
+    input, textarea {
+      width: 100%; min-width: 0; padding: 12px;
+      border: 1px solid #cbd9e5; border-radius: 10px;
+      background: #fbfdff; color: var(--texto); font: inherit; font-size: 15px;
+    }
+    input:focus, textarea:focus { outline: 2px solid #9bcaf0; border-color: var(--azul); }
+    textarea { resize: vertical; min-height: 70px; }
+    .ajuda { color: var(--muted); font-size: 12px; line-height: 1.4; }
+    button {
+      border: 0; border-radius: 11px; padding: 12px 15px;
+      font: inherit; font-weight: 700; cursor: pointer;
+    }
+    .primario { width: 100%; margin-top: 15px; color: white; background: var(--azul); }
+    .primario:active { background: var(--azul-escuro); }
+    .secundario { background: #e8f2fb; color: var(--azul-escuro); }
+    .perigo { background: #fff0ef; color: var(--vermelho); }
+    .lista-vazia { color: var(--muted); text-align: center; padding: 18px 5px; }
+    .remedio {
+      border: 1px solid var(--borda); border-radius: 14px;
+      padding: 15px; margin-top: 12px; background: #fff;
+    }
+    .remedio-topo { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .remedio h3 { margin: 0 0 4px; font-size: 17px; overflow-wrap: anywhere; }
+    .sub { color: var(--muted); font-size: 13px; }
+    .tag {
+      background: #e8f5ef; color: var(--verde); border-radius: 30px;
+      padding: 5px 9px; font-size: 11px; font-weight: 750; white-space: nowrap;
+    }
+    .detalhes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 14px 0; }
+    .detalhe { background: #f5f9fc; border-radius: 9px; padding: 9px; min-width: 0; }
+    .detalhe small { display: block; color: var(--muted); font-size: 11px; margin-bottom: 3px; }
+    .detalhe strong { font-size: 13px; overflow-wrap: anywhere; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .acoes button { flex: 1; font-size: 12px; padding: 10px; }
+    .aviso {
+      font-size: 12px; color: #775b19; background: #fff8e6;
+      border: 1px solid #f2e2b7; border-radius: 10px; padding: 11px;
+      line-height: 1.45;
+    }
+    .rodape { text-align: center; color: var(--muted); font-size: 12px; padding: 4px 15px 20px; }
+    @media (max-width: 430px) {
+      .grade { grid-template-columns: 1fr; }
+      .campo.largo { grid-column: auto; }
+      .detalhes { grid-template-columns: 1fr 1fr; }
+      header { padding-top: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topo">
+      <h1>💊 Minha Farmacinha</h1>
+      <p>Cadastre medicamentos e acompanhe os horários das doses.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="painel">
+      <h2>Novo medicamento</h2>
+      <form id="formRemedio">
+        <div class="grade">
+          <div class="campo">
+            <label for="nome">Nome do medicamento *</label>
+            <input id="nome" required maxlength="80" placeholder="Ex.: Vitamina A">
+          </div>
+          <div class="campo">
+            <label for="paciente">Pessoa ou animal</label>
+            <input id="paciente" maxlength="60" placeholder="Ex.: Spike">
+          </div>
+          <div class="campo">
+            <label for="dose">Dose / quantidade *</label>
+            <input id="dose" required maxlength="60" placeholder="Ex.: 1 cápsula">
+          </div>
+          <div class="campo">
+            <label for="intervalo">Intervalo entre doses (horas) *</label>
+            <input id="intervalo" type="number" required min="1" max="720" step="1" placeholder="Ex.: 24">
+          </div>
+          <div class="campo">
+            <label for="inicio">Data e horário da primeira dose *</label>
+            <input id="inicio" type="datetime-local" required>
+          </div>
+          <div class="campo">
+            <label for="duracao">Duração (dias)</label>
+            <input id="duracao" type="number" min="1" max="3650" placeholder="Ex.: 10">
+          </div>
+          <div class="campo largo">
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" maxlength="500" placeholder="Orientações recebidas do médico ou veterinário..."></textarea>
+          </div>
+        </div>
+        <p class="ajuda">Preencha os horários e a dose exatamente conforme a prescrição profissional.</p>
+        <button class="primario" type="submit">＋ Salvar medicamento</button>
+      </form>
+    </section>
+
+    <section class="painel">
+      <h2>Meus medicamentos</h2>
+      <div id="lista"><div class="lista-vazia">Nenhum medicamento cadastrado ainda.</div></div>
+    </section>
+
+    <div class="aviso">
+      <strong>Importante:</strong> este site é apenas uma agenda de organização. Ele não prescreve medicamentos nem confirma se uma dose é segura. Siga a receita do profissional de saúde/veterinário. Os dados ficam salvos somente neste navegador/aparelho; faça uma cópia se não puder perdê-los.
+    </div>
+  </main>
+  <div class="rodape">Minha Farmacinha • seus registros ficam neste dispositivo</div>
+
+  <script>
+    const CHAVE = "minhaFarmacinha_v1";
+    const formulario = document.getElementById("formRemedio");
+    const lista = document.getElementById("lista");
+
+    function carregar() {
+      try { return JSON.parse(localStorage.getItem(CHAVE)) || []; }
+      catch (erro) { return []; }
+    }
+    let remedios = carregar();
+
+    function salvar() {
+      localStorage.setItem(CHAVE, JSON.stringify(remedios));
+      renderizar();
+    }
+    function dataLocal(valor) {
+      if (!valor) return "Não informado";
+      return new Date(valor).toLocaleString("pt-BR", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+    function proximaDose(remedio) {
+      const base = new Date(remedio.ultimaDose || remedio.inicio);
+      if (!remedio.ultimaDose) return base;
+      return new Date(base.getTime() + Number(remedio.intervalo) * 60 * 60 * 1000);
+    }
+    function escapar(texto) {
+      return String(texto ?? "").replace(/[&<>"']/g, caractere => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[caractere]);
+    }
+    function renderizar() {
+      if (!remedios.length) {
+        lista.innerHTML = '<div class="lista-vazia">Nenhum medicamento cadastrado ainda.</div>';
+        return;
+      }
+      lista.innerHTML = remedios.map(r => {
+        const proxima = proximaDose(r);
+        const agora = new Date();
+        const encerrado = r.duracao && agora > new Date(new Date(r.inicio).getTime() + Number(r.duracao) * 86400000);
+        return `
+          <article class="remedio">
+            <div class="remedio-topo">
+              <div>
+                <h3>${escapar(r.nome)}</h3>
+                <div class="sub">${r.paciente ? "Para: " + escapar(r.paciente) : "Paciente não informado"}</div>
+              </div>
+              <span class="tag">${encerrado ? "PRAZO FINALIZADO" : "EM ACOMPANHAMENTO"}</span>
+            </div>
+            <div class="detalhes">
+              <div class="detalhe"><small>Dose cadastrada</small><strong>${escapar(r.dose)}</strong></div>
+              <div class="detalhe"><small>Intervalo</small><strong>A cada ${escapar(r.intervalo)} hora(s)</strong></div>
+              <div class="detalhe"><small>Próxima dose prevista</small><strong>${dataLocal(proxima)}</strong></div>
+              <div class="detalhe"><small>Última dose registrada</small><strong>${r.ultimaDose ? dataLocal(r.ultimaDose) : "Ainda não registrada"}</strong></div>
+              ${r.duracao ? `<div class="detalhe"><small>Duração cadastrada</small><strong>${escapar(r.duracao)} dia(s)</strong></div>` : ""}
+              ${r.observacoes ? `<div class="detalhe"><small>Observações</small><strong>${escapar(r.observacoes)}</strong></div>` : ""}
+            </div>
+            <div class="acoes">
+              <button class="secundario" onclick="registrarDose('${r.id}')">✓ Registrar dose tomada</button>
+              <button class="perigo" onclick="excluirRemedio('${r.id}')">Excluir</button>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    formulario.addEventListener("submit", evento => {
+      evento.preventDefault();
+      const novo = {
+        id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()),
+        nome: document.getElementById("nome").value.trim(),
+        paciente: document.getElementById("paciente").value.trim(),
+        dose: document.getElementById("dose").value.trim(),
+        intervalo: Number(document.getElementById("intervalo").value),
+        inicio: document.getElementById("inicio").value,
+        duracao: document.getElementById("duracao").value,
+        observacoes: document.getElementById("observacoes").value.trim(),
+        ultimaDose: ""
+      };
+      if (!novo.nome || !novo.dose || !novo.inicio || !Number.isInteger(novo.intervalo) || novo.intervalo < 1) {
+        alert("Confira os campos obrigatórios.");
+        return;
+      }
+      remedios.unshift(novo);
+      salvar();
+      formulario.reset();
+      alert("Medicamento cadastrado!");
+    });
+
+    function registrarDose(id) {
+      const r = remedios.find(item => item.id === id);
+      if (!r) return;
+      if (!confirm("Confirma que a dose foi realmente administrada agora?")) return;
+      r.ultimaDose = new Date().toISOString();
+      salvar();
+    }
+    function excluirRemedio(id) {
+      if (!confirm("Deseja excluir este cadastro?")) return;
+      remedios = remedios.filter(item => item.id !== id);
+      salvar();
+    }
+
+    const agora = new Date();
+    agora.setMinutes(agora.getMinutes() - agora.getTimezoneOffset());
+    document.getElementById("inicio").value = agora.toISOString().slice(0, 16);
+    renderizar();
+  </script>
+</body>
+</html>
