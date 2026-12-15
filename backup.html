@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1769aa">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>Importar / Exportar medicamentos</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <div class="topo">
+      <h1>💊 Cadastro de Remédios</h1>
+      <p>Guarde seus cadastros ou transfira-os para outro aparelho.</p>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="./index.html">Cadastrar</a>
+        <a href="./medicamentos.html">Meus medicamentos</a>
+        <a href="./backup.html" aria-current="page">Importar / Exportar</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="painel">
+      <h2>Cópia de segurança</h2>
+      <p class="ajuda">Exporte um arquivo com todos os cadastros para guardar ou levar a outro aparelho. Para restaurar os dados, selecione um arquivo exportado por este app.</p>
+      <div class="backup">
+        <button class="secundario" id="btnExportar" type="button">⬇ Exportar cadastros</button>
+        <button class="secundario" id="btnImportar" type="button">⬆ Importar cadastros</button>
+      </div>
+      <input id="arquivoImportar" type="file" accept="application/json,.json" hidden>
+    </section>
+    <div class="aviso">
+      <strong>Atenção:</strong> ao importar uma cópia, cadastros com o mesmo identificador serão substituídos; os demais serão adicionados.
+    </div>
+  </main>
+  <div class="rodape">Cadastro de Remédios • seus registros ficam neste dispositivo</div>
+  <div id="aviso-toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
