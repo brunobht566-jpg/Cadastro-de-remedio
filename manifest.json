@@ -1,6 +1,6 @@
 {
-  "name": "Cadastros de Remédio",
-  "short_name": "Cadastros",
+  "name": "Cadastro de Remédios",
+  "short_name": "Remédios",
   "description": "Cadastros de remédios e horários das doses.",
   "lang": "pt-BR",
   "start_url": "./",
@@ -9,7 +9,7 @@
   "background_color": "#f2f7fc",
   "theme_color": "#1769aa",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icon-192-v2.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }

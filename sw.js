@@ -1,5 +1,5 @@
-const V = "cadastros-remedio-v7";
-const ARQUIVOS = ["./", "./index.html", "./medicamentos.html", "./backup.html", "./styles.css", "./app.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
+const V = "cadastros-remedio-v8";
+const ARQUIVOS = ["./", "./index.html", "./medicamentos.html", "./backup.html", "./styles.css", "./app.js", "./manifest.json", "./icon.svg", "./icon-192-v2.png", "./icon-512-v2.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(V).then(cache => cache.addAll(ARQUIVOS)));
