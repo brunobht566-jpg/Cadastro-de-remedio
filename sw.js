@@ -1,4 +1,4 @@
-const V = "cadastros-remedio-v6";
+const V = "cadastros-remedio-v7";
 const ARQUIVOS = ["./", "./index.html", "./medicamentos.html", "./backup.html", "./styles.css", "./app.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
